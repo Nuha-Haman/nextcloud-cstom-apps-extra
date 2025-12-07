@@ -1,0 +1,40 @@
+<?xml version="1.0"?>
+<info xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance"
+	  xsi:noNamespaceSchemaLocation="https://apps.nextcloud.com/schema/apps/info.xsd">
+	<id>lawcases</id>
+	<name>Law Cases</name>
+	<summary>law cases management page,</summary>
+	<description>this app will be used to manage and links other apps with it, in order to easy manage it.
+it will have cards for cases lists, linked with Lawyer and customers user groups.</description>
+	<version>1.0.0</version>
+	<licence>agpl</licence>
+	<author mail="n.haman@lamah.com" homepage="https://lamah.com">Nuha</author>
+	<namespace>LawCases</namespace>
+	<category>customization</category>
+	<bugs>https://lamah.com</bugs>
+	<dependencies>
+		<nextcloud min-version="30" max-version="35"/>
+	</dependencies>
+	<navigations>
+		<navigation>
+			<id>lawcases</id>
+			<name>Law Cases</name>
+			<route>lawcases.page.index</route>
+			<icon>app.svg</icon>
+			<type>link</type>
+		</navigation>
+	</navigations>
+    <!-- Restrict app to staff groups by default -->
+	<default_enable>
+        <group>Lawyer</group>
+        <group>Assistant</group>
+    </default_enable>
+    <!-- Dashboard widget -->
+	 <dashboard>
+        <widget>OCA\Lawcases\Dashboard\CasesWidget</widget>
+    </dashboard>
+	<!-- Define style file-->
+	<resources>
+    	<css>css/lawcases-main.css</css>
+	</resources>
+</info>
